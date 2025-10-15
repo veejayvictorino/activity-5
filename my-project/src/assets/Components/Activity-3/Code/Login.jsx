@@ -1,34 +1,39 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import Image from"../../Activity-3/Images/BackGround.jpg"
+import Image from "../../Activity-3/Images/BackGround.jpg";
+import LoginModal from "../../Activity-3/Code/Modals"; // adjust path if needed
+
 function Login() {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showModal, setShowModal] = useState(false);
 
   const handleLogin = (e) => {
     e.preventDefault();
 
     const users = JSON.parse(localStorage.getItem("users")) || [];
 
-    // Check if the user exists and password matches
     const validUser = users.find(
       (user) => user.email === email && user.password === password
     );
 
     if (validUser) {
-      alert("Login successful!");
       localStorage.setItem("loggedInUser", JSON.stringify(validUser));
-      navigate("/home"); // Redirect to home page (you can change this route)
+      setShowModal(true); // show modal instead of alert
     } else {
       alert("Invalid email or password!");
     }
   };
 
+  const handleCloseModal = () => {
+    setShowModal(false);
+    navigate("/home"); // Navigate after closing modal
+  };
+
   return (
     <div className="flex items-center justify-center min-h-screen bg-gray-300">
       <div className="flex bg-white rounded-2xl shadow-lg overflow-hidden w-[800px]">
-        
         {/* Left Section */}
         <div className="w-1/2 bg-[#FF725E] text-white flex flex-col items-center justify-center p-5">
           <div className="text-center">
@@ -48,7 +53,6 @@ function Login() {
           <h1 className="text-3xl font-bold mb-2">Get started.</h1>
           <div className="flex space-x-2">
             <p className="text-gray-500 mb-6">You don't have an account?</p>
-
             <Link
               to="/register"
               className="text-[#FF725E] font-semibold hover:underline cursor-pointer"
@@ -97,6 +101,14 @@ function Login() {
           </form>
         </div>
       </div>
+
+      {/* Modal */}
+      <LoginModal
+        isOpen={showModal}
+        onClose={handleCloseModal}
+        email={email}
+        password={password}
+      />
     </div>
   );
 }
