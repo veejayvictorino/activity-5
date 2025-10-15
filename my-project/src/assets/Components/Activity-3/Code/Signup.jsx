@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-
+import Image from"../../Activity-3/Images/BackGround.jpg"
 function Signup() {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
@@ -45,16 +45,16 @@ function Signup() {
     <div className="flex items-center justify-center min-h-screen bg-gray-300">
       <div className="flex bg-white rounded-2xl shadow-lg overflow-hidden w-[900px]">
         {/* Left Section */}
-        <div className="w-1/2 bg-[#FF725E] text-white flex flex-col items-center justify-center p-10">
+        <div className="w-1/2 bg-[#FF725E] text-white flex flex-col items-center justify-center ">
           <div className="text-center">
             <img
-              src="https://cdn-icons-png.flaticon.com/512/2921/2921222.png"
+              src={Image}
               alt="Register Illustration"
-              className="w-64 mx-auto mb-6"
+              className="w-200 h-100 object-contain mb-6"
             />
-            <h2 className="text-xl font-semibold">
-              Start for free and get attractive offers.
-            </h2>
+            <h2 className="text-2xl text-gray-200 font-semibold">
+            Sign up now to get more exclusive offers!
+          </h2>
           </div>
         </div>
 
